@@ -1,67 +1,168 @@
 <!doctype html>
 <html lang="ko">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>겨울 섬 수학 · 수업 영상</title>
-<style>html,body,#player{height:100%;width:100%;margin:0;border:0;overflow:hidden;background:#172d3c;color:white;font:600 16px system-ui}body{display:grid;place-items:center}</style>
-<body><div id="player" style="display:grid;place-items:center">수업 영상을 준비하고 있어요…</div>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#172d3c;color:white;font:600 16px system-ui}
+#player{display:block;position:absolute;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;border:0}
+div#player{display:grid;place-items:center}
+</style></head>
+<body><div id="player">수업 영상을 준비하고 있어요…</div>
 <script>
 'use strict';
-const collection=new Set(["9DhO-XjD14s","eQsSwPER2mU","fRuk0RxzZGE","lAFeNNgTDjk","vbCj-8N1HLU","z6UE15QM2yY","6jbrBt8QulI","l58Rjg2k8eU","sdvOWOl4_Cw","W3W3eJ5Igt8","ydyhe2UKWa0","hwvkNNbMajE","PqtMn1CQY7Y","8zKe2b6cU4M","JG5gVNF30_o","jyRvruJqUvQ","Qb-g6dtespw","dhi0ny2y4-I","qhr83YhZihE","qMFs30OlyKI","8cGMGVZxr1o","-6ZHwD6OQgE","oUx-iPL_IuI","alQeKUN7r40","NMxC9zbWJuw","QfKiB8_WD3c","gV3INBg0HEw","mtU_r0ohnlw","BPsDJmcHKgY","fe8ILNkTjiA","D0DJP1FZ2EU","CaRkDBo-Ilc","MXUokuMWVAA","peB1lALCkLo","DTjEDwsNEnE","6HLZvXQboY4","uCLYicwDz-U","qW_X6RgJkGE","jIn1fETqbkI","9f__SHEN8jI","2SdHLVfrR8s","ngVOqNZ_zio","8VhzDOf880k","o_yXcarTwVU","ZqsRxv0q8g8","cHKe2WsuXNU","11iP8fiV6jU","BF1k_t-xY9g","s6sK2VT3I70","izgeGF_JJ9k","nBJz2A1bz94","u0GO1MplaOI","a9EhFiItiqk"]);
+const catalog=[["9DhO-XjD14s","약수 찾기",[0]],["eQsSwPER2mU","약수와 배수의 관계",[0]],["fRuk0RxzZGE","공약수와 최대공약수",[0]],["lAFeNNgTDjk","공배수와 최소공배수",[0]],["vbCj-8N1HLU","묶음과 주기 문제",[0]],["z6UE15QM2yY","약수와 배수 한눈에 보기",[12,131,195,347,0]],["6jbrBt8QulI","함께 변하는 두 양",[0]],["l58Rjg2k8eU","표의 빈칸과 대응식",[0]],["sdvOWOl4_Cw","생활 속 대응식",[0]],["W3W3eJ5Igt8","거꾸로 생각하는 대응",[0]],["ydyhe2UKWa0","도형 배열의 규칙",[0]],["hwvkNNbMajE","그림에서 대응 관계 찾기",[0]],["PqtMn1CQY7Y","대응 관계와 식",[0]],["8zKe2b6cU4M","크기가 같은 분수",[0]],["JG5gVNF30_o","약분과 기약분수",[0]],["jyRvruJqUvQ","공통분모와 통분",[0]],["Qb-g6dtespw","분수의 크기 비교",[0]],["dhi0ny2y4-I","분수와 소수 비교",[0]],["qhr83YhZihE","도전 · 설탕물로 크기 비교",[0]],["qMFs30OlyKI","약분과 통분 정리",[0]],["8cGMGVZxr1o","1분 복습 · 분수와 소수",[0]],["-6ZHwD6OQgE","진분수의 덧셈",[0]],["oUx-iPL_IuI","대분수의 덧셈",[0]],["alQeKUN7r40","진분수의 뺄셈",[0]],["NMxC9zbWJuw","대분수의 받아내림",[0]],["QfKiB8_WD3c","도전 · 분수의 덧셈과 뺄셈",[0]],["gV3INBg0HEw","종이띠로 이해하는 분수",[0]],["mtU_r0ohnlw","분수의 덧셈과 뺄셈 복습",[0]],["BPsDJmcHKgY","사각형의 둘레",[0]],["fe8ILNkTjiA","직사각형의 넓이",[0]],["D0DJP1FZ2EU","평행사변형의 넓이",[0]],["CaRkDBo-Ilc","삼각형의 넓이",[0]],["MXUokuMWVAA","마름모의 넓이",[0]],["peB1lALCkLo","사다리꼴의 넓이",[0]],["DTjEDwsNEnE","둘레와 넓이 정리",[13,190,575,724,873]],["6HLZvXQboY4","이상과 이하",[0]],["uCLYicwDz-U","초과와 미만",[0]],["qW_X6RgJkGE","올림과 버림",[0]],["jIn1fETqbkI","반올림",[0]],["9f__SHEN8jI","수의 범위와 어림하기 복습",[15,115]],["2SdHLVfrR8s","분수와 자연수의 곱",[0]],["ngVOqNZ_zio","자연수와 분수의 곱",[0]],["8VhzDOf880k","진분수끼리의 곱",[0]],["o_yXcarTwVU","대분수의 곱",[0]],["ZqsRxv0q8g8","세 분수의 곱",[0]],["cHKe2WsuXNU","분수의 곱셈 정리",[13,220,325,576,472]],["11iP8fiV6jU","합동인 도형",[0]],["BF1k_t-xY9g","대응점과 대응변, 대응각",[0]],["s6sK2VT3I70","선대칭도형과 대칭축",[0]],["izgeGF_JJ9k","점대칭도형과 대칭의 중심",[0]],["nBJz2A1bz94","선대칭도형 그리기",[0]],["u0GO1MplaOI","점대칭도형 그리기",[0]],["a9EhFiItiqk","합동과 대칭 복습",[0]]];
 const params=new URLSearchParams(location.search);
 const video=params.get('v'),start=Math.min(7200,Math.max(0,parseInt(params.get('t'),10)||0));
+const audit=params.get('measure')==='1'&&parent!==window;
 function report(status,code=0){
  if(parent!==window)parent.postMessage({type:'winter-yt',video,status,code},'*');
 }
-let player,seen=false,wasMuted;
+let player,seen=false,wasMuted,blocked=false,paused=false,pulse,retry,failed=false;
 function audioStatus(){
  if(!player?.isMuted)return;
  const muted=player.isMuted()||player.getVolume?.()===0;
  if(muted!==wasMuted){wasMuted=muted;report(muted?'muted':'audible')}
 }
+function tryStart(){
+ if(!player?.playVideo||seen||failed||blocked||paused||document.hidden)return;
+ try{player.mute();player.playVideo()}catch{}
+}
 function ready(ev){
  player=ev.target;
- if(seen)return;
  report('ready');
- try{player.mute();if(!document.hidden)player.playVideo()}catch{}
+ tryStart();retry=setTimeout(tryStart,1900);
 }
 function changed(ev){
  const state=ev.data;
- if(state===1){seen=true;audioStatus();report('playing')}
+ if(state===1){seen=true;paused=false;blocked=false;audioStatus();report('playing')}
  if(state===0)report('ended');
- if(state===2)report('paused');
+ if(state===2){paused=seen;report('paused')}
  if(state===3)report('loading');
 }
+function monitor(){
+ if(document.hidden||!player?.getPlayerState||failed)return;
+ const state=player.getPlayerState();
+ if(seen)audioStatus();
+ if(audit&&state===1){
+  const t=player.getCurrentTime(),duration=player.getDuration(),url=player.getVideoUrl();
+  let actual='';try{actual=new URL(url).searchParams.get('v')}catch{}
+  if(Number.isFinite(t)&&duration>0&&actual)parent.postMessage({type:'winter-progress',video,actual,t,duration,muted:player.isMuted()},location.origin);
+ }
+}
 function startPlayer(){
- if(!collection.has(video)){document.body.textContent='수업에서 영상을 골라 줘.';report('failed',2);return}
+ if(!catalog.some(row=>row[0]===video)){document.body.textContent='수업에서 영상을 골라 줘.';report('failed',2);return}
  const f=document.createElement('iframe');
  f.title='수학 개념 동영상';f.id='player';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;
  f.referrerPolicy='strict-origin-when-cross-origin';
  const qs=new URLSearchParams({enablejsapi:1,origin:location.origin,hl:'ko',autoplay:1,mute:1,playsinline:1,controls:1,rel:0,start});
  f.src='https://www.youtube-nocookie.com/embed/'+video+'?'+qs;
- document.getElementById('player').replaceWith(f);
+ function fit(){
+  const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;
+  if(w&&h){if(+f.width!==w)f.width=String(w);if(+f.height!==h)f.height=String(h)}
+ }
+ fit();document.getElementById('player').replaceWith(f);
+ if(window.ResizeObserver)new ResizeObserver(fit).observe(document.documentElement);
+ window.addEventListener('resize',fit);
  f.addEventListener('load',()=>report('loaded'));
  f.addEventListener('error',()=>report('failed',0));
  window.onYouTubeIframeAPIReady=function(){
-  try{player=new YT.Player('player',{events:{onReady:ready,onStateChange:changed,onAutoplayBlocked:()=>report('blocked'),onError:e=>report('failed',e.data)}});setInterval(()=>{if(!document.hidden&&seen)audioStatus()},800)}
-  catch{report('direct')}
+  try{
+   player=new YT.Player(f,{events:{onReady:ready,onStateChange:changed,onAutoplayBlocked:()=>{blocked=true;report('blocked')},onError:e=>{failed=true;report('failed',e.data)}}});
+   pulse=setInterval(monitor,audit?240:800)
+  }catch{report('direct')}
  };
  const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';api.async=true;
  api.onerror=()=>report('direct');document.head.appendChild(api);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!seen&&player?.playVideo){player.mute();player.playVideo()}});
+ document.addEventListener('visibilitychange',tryStart);
+ window.addEventListener('pagehide',()=>{clearInterval(pulse);clearTimeout(retry)});
  window.addEventListener('message',e=>{
   if(e.source!==parent||!(e.origin===location.origin||e.origin==='null')||e.data?.type!=='winter-yt-request'||e.data.video!==video)return;
-  try{if(e.data.action==='play'&&player?.playVideo){player.mute();player.playVideo()}else if(e.data.action==='pause')player?.pauseVideo?.();
-  else if(e.data.action==='listen'&&player?.unMute){
+  try{
+   if(e.data.action==='play'&&player?.playVideo){blocked=paused=false;player.mute();player.playVideo()}
+   else if(e.data.action==='pause')player?.pauseVideo?.();
+   else if(e.data.action==='listen'&&player?.unMute){
     if(player.isMuted()||player.getVolume?.()===0){
      player.unMute();if(player.getVolume?.()===0)player.setVolume(50);player.playVideo()
     }else player.mute();
     setTimeout(audioStatus,150)
-  }}catch{}
+   }
+  }catch{}
  });
  report('mounted');
 }
-startPlayer();
+if(parent===window&&params.get('check')==='videos')showCheck();else startPlayer();
+function showCheck(){
+ const $=id=>document.getElementById(id);
+ const css=document.createElement('style');
+ css.textContent='html,body{background:#eff8f6;color:#17394a;overflow:auto}main{max-width:1120px;padding:12px 18px;margin:auto}h1{font-size:22px;margin:4px 0 8px}p{font-size:14px;line-height:1.5;margin:6px 0 14px;color:#4a616e}button{background:#087a73;color:white;border:0;padding:10px 15px;border-radius:10px;font:inherit;cursor:pointer;margin:0 5px 7px 0}button:disabled{opacity:.48}section{display:grid;grid-template-columns:1.22fr 1fr;gap:16px}article,aside{background:white;padding:14px;border-radius:18px;min-width:0}#zone{aspect-ratio:16/9;min-height:200px;background:#183646;color:#fff;display:grid;place-items:center;width:100%;border-radius:10px;overflow:hidden}iframe{display:block;border:0;width:100%;height:100%}#zone{position:relative}#zone iframe{position:absolute;inset:0}#rows{max-height:57dvh;overflow-y:auto;font:600 13px/1.6 system-ui}#rows div{padding:6px 0;border-bottom:1px solid #dfece9;overflow-wrap:anywhere}#rows b{color:#ac4219}#rows strong{color:#01766b}h2{margin:0 0 7px;font-size:17px}#meter{width:100%;accent-color:#00837c;margin:8px 0}#sample{overflow:auto}#sample iframe{background:#fff}#sample:empty{display:none}details{margin-top:15px}summary{cursor:pointer;margin-bottom:10px}@media(max-width:760px){section{display:block}aside{margin-top:12px}main{padding:6px}article{padding:8px}}';
+ document.head.appendChild(css);
+ document.title='수업 영상 점검 · 겨울 섬 수학책';
+ document.body.innerHTML='<main><h1>겨울 섬 수학책 · 수업 영상 점검</h1><p>수업과 같은 재생기에서 영상을 하나씩 켭니다. 지정한 시작 구간에서 영상 번호가 일치하고 재생 시간이 2.5초 이상 흘렀는지 확인합니다. 이 탭을 열어 두세요.</p><section><article><h2 id="name">수업 준비</h2><div id="zone">시작을 누르면 소리 없이 재생합니다.</div><progress id="meter" value="0"></progress><h2 id="summary"></h2><p id="msg">점검 결과는 이 화면에만 표시됩니다.</p><button id="all">전체 점검 시작</button><button id="stop" disabled>멈추기</button><button id="again" disabled>실패 구간 다시 확인</button></article><aside><h2>재생 기록</h2><p>영상 순번 · 수업 주제 · 시작 초 · 관찰한 구간 / 영상 길이</p><div id="rows"></div></aside></section><details><summary>태블릿 수업 화면 미리 보기</summary><button data-width="820">세로 820</button><button data-width="1180">가로 1180</button><button data-width="768">세로 768</button><button data-width="1024">가로 1024</button><button data-width="0">미리 보기 닫기</button><div id="sample"></div></details></main>';
+ let jobs=[],queue=[],active,frame,first,attempt,elapsed,blocked,stage,timeStart;
+ catalog.forEach(([id,label,times],i)=>[...new Set(times)].forEach(t=>jobs.push({id,label,n:i+1,t,result:'',pass:false})));
+ $('meter').max=jobs.length;
+ function display(){
+  const done=jobs.filter(r=>r.result),good=done.filter(r=>r.pass),distinct=new Set(good.map(r=>r.id));
+  $('meter').value=done.length;
+  $('summary').textContent='영상 '+distinct.size+' / '+catalog.length+'개 · 구간 '+done.length+' / '+jobs.length+'개 · 성공 '+good.length+' · 실패 '+(done.length-good.length);
+  $('rows').replaceChildren(...done.map(r=>{
+   const d=document.createElement('div'),s=document.createElement(r.pass?'strong':'b');
+   d.textContent=r.n+'. '+r.label+' · '+r.t+'초 ';s.textContent=r.result;d.append(s);return d
+  }));
+  $('rows').scrollTop=$('rows').scrollHeight;
+  $('again').disabled=Boolean(active)||!done.some(r=>!r.pass);$('all').disabled=!!active;$('stop').disabled=!active
+ }
+ function next(){
+  frame=null;$('zone').replaceChildren();active=queue.shift();display();
+  if(!active){$('zone').textContent='점검을 마쳤습니다.';$('name').textContent='재생 점검 결과';$('msg').textContent='아래에서 수업 화면도 확인할 수 있습니다.';return}
+  first=undefined;elapsed=0;blocked=false;stage='불러오는 중';timeStart=performance.now();
+  $('name').textContent=active.n+'. '+active.label+' · '+active.t+'초부터';
+  $('msg').textContent=stage;frame=document.createElement('iframe');frame.title='점검 중인 수업 영상';frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';frame.allowFullscreen=true;
+  frame.src='player.html?measure=1&ed=4&v='+active.id+'&t='+active.t;$('zone').append(frame)
+ }
+ function complete(msg,pass){active.result=msg;active.pass=pass;next()}
+ window.addEventListener('message',e=>{
+  if(!active||!frame||e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.video!==active.id)return;
+  let d=e.data;
+  if(d.type==='winter-yt'){
+   stage=d.status;
+   if(stage==='failed')return complete('재생 오류 '+d.code,false);
+   if(stage==='blocked')blocked=true;
+   if(stage==='ended')return complete('종료 지점',false);
+  }
+  if(d.type!=='winter-progress'||d.actual!==active.id||d.t<Math.max(0,active.t-4)||d.t>=d.duration)return;
+  if(first===undefined||d.t<first)first=d.t;
+  $('msg').textContent='재생 중 · '+d.t.toFixed(1)+'초 / '+Math.floor(d.duration)+'초';
+  if(d.t-first>=2.5){
+   const ok=Math.abs(first-active.t)<=5&&!blocked;
+   complete((ok?'정상 ':blocked?'자동 재생 차단 ':'시작 위치 확인 ')+first.toFixed(2)+' → '+d.t.toFixed(2)+' / '+Math.floor(d.duration)+'초',ok)
+  }
+ });
+ setInterval(()=>{
+  const now=performance.now();
+  if(active&&!document.hidden){
+   elapsed+=Math.min(now-timeStart,1200);if(elapsed>23500)complete((blocked?'자동 재생 차단':'시간 초과')+' ('+stage+')',false)
+  }
+  timeStart=now
+ },500);
+ function run(all){
+  queue=jobs.filter(r=>all||!r.pass);for(let r of queue){r.result='';r.pass=false}
+  $('sample').replaceChildren();next()
+ }
+ $('all').onclick=()=>run(true);$('again').onclick=()=>run(false);
+ $('stop').onclick=()=>{queue=[];next();$('zone').textContent='점검이 멈췄습니다.';$('again').disabled=false};
+ document.querySelectorAll('[data-width]').forEach(b=>b.onclick=()=>{
+  if(active)return;let w=Number(b.dataset.width);if(!w){$('sample').replaceChildren();return}
+  let host=$('sample').firstElementChild;
+  if(!host){host=document.createElement('iframe');host.title='태블릿 수업 화면';host.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';host.src='./?v=tablet-v4';$('sample').append(host)}
+  host.style.width=w+'px';host.style.height=({820:1180,1180:820,768:1024,1024:768})[w]+'px';
+  $('sample').scrollIntoView({block:'start'})
+ });
+ display()
+}
+
 </script>
 </body></html>
